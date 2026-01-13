@@ -1,0 +1,65 @@
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static T FindMedian<T>(List<T> list) where T : IComparable
+    {
+        if (list.Count == 0)
+            throw new Exception("Колекція порожня!");
+
+        list.Sort();
+
+        int middle = list.Count / 2;
+
+        if (list.Count % 2 != 0)
+        {
+            return list[middle];
+        }
+        else
+        {
+            if (typeof(T) == typeof(int) ||
+                typeof(T) == typeof(double) ||
+                typeof(T) == typeof(float))
+            {
+                double a = Convert.ToDouble(list[middle - 1]);
+                double b = Convert.ToDouble(list[middle]);
+                double result = (a + b) / 2;
+
+                return (T)Convert.ChangeType(result, typeof(T));
+            }
+            else
+            {
+                return list[middle - 1];
+            }
+        }
+    }
+
+    static void Main()
+    {
+        try
+        {
+            // Приклад 1
+            List<int> numbers1 = new List<int> { 7, 9, 4, 6, 2 };
+            Console.WriteLine("Медіана: " + FindMedian(numbers1));
+
+            // Приклад 2
+            List<string> words1 = new List<string>
+            { "apple", "pineapple", "watermelon", "date", "fig" };
+            Console.WriteLine("Медіана: " + FindMedian(words1));
+
+            // Приклад 3
+            List<int> numbers2 = new List<int> { 6, 1, 4, 9, 1, 5 };
+            Console.WriteLine("Медіана: " + FindMedian(numbers2));
+
+            // Приклад 4
+            List<string> words2 = new List<string>
+            { "pear", "apple", "cherry", "date" };
+            Console.WriteLine("Медіана: " + FindMedian(words2));
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("Помилка: " + ex.Message);
+        }
+    }
+}
